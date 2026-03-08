@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        /* Page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: burlywood;
+        }
+
+        /* Form container */
+        .container {
+            width: 350px;
+            margin: 100px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Heading */
+        h2 {
+            text-align: center;
+        }
+
+        /* Labels */
+        label {
+            font-weight: bold;
+        }
+
+        /* Input fields */
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Error messages */
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        /* Button styling */
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #28a745;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Disabled button */
+        button:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Registration Form</h2>
+
+        <form id="regForm">
+
+            <label>Name</label>
+            <input type="text" id="name">
+            <div class="error" id="nameError"></div>
+
+            <label>Email</label>
+            <input type="text" id="email">
+            <div class="error" id="emailError"></div>
+
+            <label>Password</label>
+            <input type="password" id="password">
+            <div class="error" id="passwordError"></div>
+
+            <button type="submit" id="submitBtn" disabled>Register</button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const submitBtn = document.getElementById("submitBtn");
+
+        function validateForm() {
+
+            let nameValid = false;
+            let emailValid = false;
+            let passwordValid = false;
+
+            /* Name validation */
+            if (nameInput.value.trim() === "") {
+                document.getElementById("nameError").innerText = "Name cannot be empty";
+            } else {
+                document.getElementById("nameError").innerText = "";
+                nameValid = true;
+            }
+
+            /* Email validation */
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            if (!emailInput.value.match(emailPattern)) {
+                document.getElementById("emailError").innerText = "Enter valid email";
+            } else {
+                document.getElementById("emailError").innerText = "";
+                emailValid = true;
+            }
+
+            /* Password validation */
+            if (passwordInput.value.length < 6) {
+                document.getElementById("passwordError").innerText = "Password must be at least 6 characters";
+            } else {
+                document.getElementById("passwordError").innerText = "";
+                passwordValid = true;
+            }
+
+            /* Enable or disable button */
+            if (nameValid && emailValid && passwordValid) {
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.disabled = true;
+            }
+
+        }
+
+        nameInput.addEventListener("input", validateForm);
+        emailInput.addEventListener("input", validateForm);
+        passwordInput.addEventListener("input", validateForm);
+
+        document.getElementById("regForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Registration Successful!");
+        });
+
+    </script>
+
+</body>
+
+</html>
